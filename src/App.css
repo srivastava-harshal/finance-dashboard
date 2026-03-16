@@ -1,0 +1,396 @@
+/* ── Tokens ──────────────────────────────────────────────────────────── */
+:root {
+    --font-display: "DM Mono", "Fira Code", "Courier New", monospace;
+    --font-body:    "DM Sans", system-ui, sans-serif;
+  
+    --color-bg:         #0d1117;
+    --color-surface:    #161b22;
+    --color-surface-2:  #1c2128;
+    --color-border:     #30363d;
+    --color-border-2:   #21262d;
+  
+    --color-text-primary:   #e6edf3;
+    --color-text-secondary: #8b949e;
+    --color-text-tertiary:  #484f58;
+  
+    --color-positive: #3fb950;
+    --color-negative: #f85149;
+    --color-accent:   #58a6ff;
+  
+    --radius-sm: 6px;
+    --radius-md: 10px;
+    --radius-lg: 14px;
+  
+    --transition: 150ms ease;
+  }
+  
+  /* ── Reset ───────────────────────────────────────────────────────────── */
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  
+  body {
+    background: var(--color-bg);
+    color: var(--color-text-primary);
+    font-family: var(--font-body);
+    font-size: 14px;
+    line-height: 1.6;
+    min-height: 100vh;
+    -webkit-font-smoothing: antialiased;
+  }
+  
+  /* ── Dashboard layout ────────────────────────────────────────────────── */
+  .dashboard {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 32px 24px 80px;
+  }
+  
+  .dashboard__header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 24px;
+    margin-bottom: 48px;
+    flex-wrap: wrap;
+  }
+  
+  .dashboard__title {
+    font-family: var(--font-display);
+    font-size: 22px;
+    font-weight: 400;
+    letter-spacing: -0.3px;
+    color: var(--color-text-primary);
+  }
+  
+  .dashboard__updated {
+    display: inline-block;
+    margin-top: 4px;
+    font-size: 11px;
+    color: var(--color-text-tertiary);
+    font-family: var(--font-display);
+  }
+  
+  .dashboard__section {
+    margin-bottom: 48px;
+  }
+  
+  .dashboard__section-title {
+    font-size: 12px;
+    font-weight: 400;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: var(--color-text-secondary);
+    margin-bottom: 16px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  
+  .dashboard__section-sub {
+    font-size: 11px;
+    color: var(--color-text-tertiary);
+    text-transform: none;
+    letter-spacing: 0;
+  }
+  
+  .dashboard__error {
+    background: rgba(248, 81, 73, 0.08);
+    border: 1px solid rgba(248, 81, 73, 0.3);
+    border-radius: var(--radius-md);
+    padding: 14px 16px;
+    color: var(--color-negative);
+    font-size: 13px;
+  }
+  
+  .dashboard__error code {
+    font-family: var(--font-display);
+    background: rgba(248, 81, 73, 0.1);
+    padding: 1px 5px;
+    border-radius: 3px;
+  }
+  
+  /* ── Currency grid ───────────────────────────────────────────────────── */
+  .currency-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 12px;
+  }
+  
+  /* ── Currency card ───────────────────────────────────────────────────── */
+  .currency-card {
+    background: var(--color-surface);
+    border: 1px solid var(--color-border-2);
+    border-radius: var(--radius-md);
+    padding: 16px;
+    transition: border-color var(--transition), transform var(--transition);
+    cursor: default;
+  }
+  
+  .currency-card:hover {
+    border-color: var(--color-border);
+    transform: translateY(-1px);
+  }
+  
+  .currency-card__header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 12px;
+  }
+  
+  .currency-card__code-row {
+    display: flex;
+    align-items: baseline;
+    gap: 5px;
+  }
+  
+  .currency-card__symbol {
+    font-family: var(--font-display);
+    font-size: 18px;
+    color: var(--color-text-primary);
+    line-height: 1;
+  }
+  
+  .currency-card__code {
+    font-size: 11px;
+    color: var(--color-text-tertiary);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+  
+  .currency-card__badge {
+    font-family: var(--font-display);
+    font-size: 11px;
+    padding: 2px 7px;
+    border-radius: 20px;
+  }
+  
+  .currency-card__badge[data-positive="true"] {
+    background: rgba(63, 185, 80, 0.12);
+    color: var(--color-positive);
+  }
+  
+  .currency-card__badge[data-positive="false"] {
+    background: rgba(248, 81, 73, 0.12);
+    color: var(--color-negative);
+  }
+  
+  .currency-card__rate {
+    font-family: var(--font-display);
+    font-size: 20px;
+    font-weight: 400;
+    color: var(--color-text-primary);
+    margin-bottom: 8px;
+    line-height: 1;
+  }
+  
+  .currency-card__pair {
+    font-size: 11px;
+    color: var(--color-text-tertiary);
+  }
+  
+  .currency-card__converted {
+    display: flex;
+    flex-direction: column;
+    gap: 1px;
+    padding-top: 10px;
+    border-top: 1px solid var(--color-border-2);
+  }
+  
+  .currency-card__converted-label {
+    font-size: 11px;
+    color: var(--color-text-tertiary);
+  }
+  
+  .currency-card__converted-value {
+    font-family: var(--font-display);
+    font-size: 13px;
+    color: var(--color-accent);
+  }
+  
+  /* ── Stock grid ──────────────────────────────────────────────────────── */
+  .stock-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 12px;
+  }
+  
+  /* ── Stock card ──────────────────────────────────────────────────────── */
+  .stock-card {
+    background: var(--color-surface);
+    border: 1px solid var(--color-border-2);
+    border-radius: var(--radius-md);
+    padding: 16px 16px 12px;
+    transition: border-color var(--transition), transform var(--transition);
+    cursor: default;
+  }
+  
+  .stock-card:hover {
+    border-color: var(--color-border);
+    transform: translateY(-1px);
+  }
+  
+  .stock-card__top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 12px;
+  }
+  
+  .stock-card__symbol {
+    font-family: var(--font-display);
+    font-size: 16px;
+    color: var(--color-text-primary);
+    line-height: 1;
+    margin-bottom: 3px;
+  }
+  
+  .stock-card__name {
+    font-size: 11px;
+    color: var(--color-text-tertiary);
+    max-width: 100px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  
+  .stock-card__price-col {
+    text-align: right;
+  }
+  
+  .stock-card__price {
+    font-family: var(--font-display);
+    font-size: 16px;
+    color: var(--color-text-primary);
+    line-height: 1;
+    margin-bottom: 3px;
+  }
+  
+  .stock-card__change {
+    font-family: var(--font-display);
+    font-size: 12px;
+  }
+  
+  .stock-card__change[data-positive="true"]  { color: var(--color-positive); }
+  .stock-card__change[data-positive="false"] { color: var(--color-negative); }
+  
+  .stock-card__spark {
+    margin: 0 -4px;
+  }
+  
+  .stock-card__footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 6px;
+  }
+  
+  .stock-card__abs-change {
+    font-size: 11px;
+  }
+  
+  .stock-card__abs-change[data-positive="true"]  { color: var(--color-positive); }
+  .stock-card__abs-change[data-positive="false"] { color: var(--color-negative); }
+  
+  .stock-card__label {
+    font-size: 10px;
+    color: var(--color-text-tertiary);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+  
+  /* ── Spark tooltip ───────────────────────────────────────────────────── */
+  .spark-tooltip {
+    background: var(--color-surface-2);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-sm);
+    padding: 4px 8px;
+    font-family: var(--font-display);
+    font-size: 11px;
+    color: var(--color-text-primary);
+  }
+  
+  /* ── Currency selector ───────────────────────────────────────────────── */
+  .currency-selector {
+    display: flex;
+    gap: 12px;
+    align-items: flex-end;
+    flex-wrap: wrap;
+  }
+  
+  .currency-selector__field {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+  }
+  
+  .currency-selector__label {
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+    color: var(--color-text-tertiary);
+  }
+  
+  .currency-selector__input,
+  .currency-selector__select {
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-sm);
+    color: var(--color-text-primary);
+    font-family: var(--font-display);
+    font-size: 13px;
+    padding: 7px 10px;
+    outline: none;
+    transition: border-color var(--transition);
+    appearance: none;
+    -webkit-appearance: none;
+  }
+  
+  .currency-selector__input {
+    width: 100px;
+  }
+  
+  .currency-selector__input:focus,
+  .currency-selector__select:focus {
+    border-color: var(--color-accent);
+  }
+  
+  .currency-selector__select-wrap {
+    position: relative;
+  }
+  
+  .currency-selector__select {
+    width: 200px;
+    padding-right: 28px;
+    cursor: pointer;
+  }
+  
+  .currency-selector__chevron {
+    position: absolute;
+    right: 9px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--color-text-tertiary);
+    font-size: 12px;
+    pointer-events: none;
+  }
+  
+  /* ── Skeleton loaders ────────────────────────────────────────────────── */
+  @keyframes shimmer {
+    0%   { opacity: 0.4; }
+    50%  { opacity: 0.7; }
+    100% { opacity: 0.4; }
+  }
+  
+  .skeleton {
+    background: var(--color-surface);
+    border: 1px solid var(--color-border-2);
+    border-radius: var(--radius-md);
+    animation: shimmer 1.4s ease-in-out infinite;
+  }
+  
+  .skeleton--currency { height: 120px; }
+  .skeleton--stock    { height: 148px; }
+  
+  /* ── Recharts overrides ──────────────────────────────────────────────── */
+  .recharts-surface { overflow: visible; }
+  .recharts-tooltip-wrapper { outline: none; }
